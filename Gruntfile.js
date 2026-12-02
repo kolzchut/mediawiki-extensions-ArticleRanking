@@ -1,6 +1,8 @@
-/* eslint-env node, es6 */
+'use strict';
+
 module.exports = function ( grunt ) {
-	var conf = grunt.file.readJSON( 'extension.json' );
+	const conf = grunt.file.readJSON( 'extension.json' );
+
 	grunt.loadNpmTasks( 'grunt-banana-checker' );
 	grunt.loadNpmTasks( 'grunt-eslint' );
 	grunt.loadNpmTasks( 'grunt-stylelint' );
@@ -8,30 +10,24 @@ module.exports = function ( grunt ) {
 	grunt.initConfig( {
 		eslint: {
 			options: {
-				reportUnusedDisableDirectives: true,
-				extensions: [ '.js', '.json' ],
-				fix: grunt.option( 'fix' ) // this will get params from the flags
+				cache: true,
+				fix: grunt.option( 'fix' )
 			},
-			all: [
-				'**/*.js{,on}',
-				'!{vendor,node_modules}/**'
-			]
+			all: '.'
 		},
-		banana: conf.MessagesDirs,
 		stylelint: {
 			options: {
-				syntax: 'less'
+				cache: true
 			},
 			all: [
-				'*.{less,css}',
-				'**/*.{less,css}',
+				'**/*.{css,less}',
 				'!node_modules/**',
-				'!skinStyles/jquery.ui/**',
 				'!vendor/**'
 			]
-		}
+		},
+		banana: conf.MessagesDirs
 	} );
 
-	grunt.registerTask( 'test', [ 'eslint', 'banana', 'stylelint' ] );
+	grunt.registerTask( 'test', [ 'eslint', 'stylelint', 'banana' ] );
 	grunt.registerTask( 'default', 'test' );
 };

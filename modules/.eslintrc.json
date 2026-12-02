@@ -1,0 +1,19 @@
+{
+	"root": true,
+	"extends": [
+		"wikimedia/client",
+		"wikimedia/jquery",
+		"wikimedia/mediawiki"
+	],
+	"globals": {
+		"turnstile": false
+	},
+	"rules": {
+		"no-jquery/no-global-selector": "off",
+		"no-jquery/no-class-state": "off",
+		"no-jquery/no-done-fail": "off",
+		"no-var": "off",
+		"prefer-arrow-callback": "off",
+		"strict": [ "error", "function" ]
+	}
+}
